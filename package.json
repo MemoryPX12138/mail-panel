@@ -1,0 +1,33 @@
+{
+  "name": "mail-panel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MailPanel - Cloudflare Email Routing catch-all inbox with multi-user panel, TOTP 2FA and domain management",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 0.0.0.0 --port 8787",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute mail_panel --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute mail_panel --remote --file=schema.sql",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "admin:create": "node scripts/create-admin.mjs",
+    "runner": "node scripts/runner.mjs",
+    "check": "node --check src/index.js && node --check src/auth.js && node --check src/cf.js && node --check src/domains.js && node --check src/email.js && node --check src/errors.js && node --check src/mail.js && node --check src/messages.js && node --check src/users.js && node --check src/util.js && node --check scripts/create-admin.mjs && node --check scripts/domain-admin.mjs && node --check scripts/runner.mjs && node --check scripts/seed-demo.mjs && node --check public/assets/app.js"
+  },
+  "dependencies": {
+    "postal-mime": "^4.2.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

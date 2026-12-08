@@ -1,0 +1,39 @@
+name = "mail-panel"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 先部署到 *.workers.dev 验证通过；绑定自定义域名后再改成 false
+workers_dev = true
+
+# D1 数据库：运行 `npx wrangler d1 create mail_panel` 后，把输出的
+# database_id 填到下面（不要提交真实 ID 到公开仓库）
+[[d1_databases]]
+binding = "DB"
+database_name = "mail_panel"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+WORKER_NAME = "mail-panel"
+# 面板对外域名，逗号分隔；留空时使用请求本身的 Host 做 Origin 校验
+PANEL_HOSTS = ""
+# 免费版 Workers 单次 CPU 只有 10ms，迭代次数不要调太高
+PBKDF2_ITERATIONS = "12000"
+DEV_INSECURE_COOKIES = "0"
+# 可选：只用于设置页「系统信息」的展示；填与不填都能跑
+CF_ACCOUNT_ID = ""
+
+# 网页面板自定义域名（在 Cloudflare 中已接入的域名）
+# 把 mail.example.com 换成你自己的域名后取消注释，并把 workers_dev 改为 false
+# [[routes]]
+# pattern = "mail.example.com"
+# custom_domain = true
+
+# 静态前端资源
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# 让 Worker 先处理请求（否则本地/dev 会把 HTML 导航直接交给 SPA 兜底，
+# 导致 /dev-login 之类的 Worker 路由被吞掉）
+run_worker_first = true

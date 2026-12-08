@@ -1,0 +1,13 @@
+# 复制为 .dev.vars 后使用（.dev.vars 已被 .gitignore 忽略，不要提交）
+# 会话签名密钥：随便一串随机字符，本地开发用；生产环境用 `wrangler secret put SESSION_SECRET`
+SESSION_SECRET=local-dev-session-secret-change-me-0123456789abcdef
+
+# 1 = 本地预览模式：允许 /dev-login 免登录 + 非 Secure Cookie（只能本地用）
+DEV_INSECURE_COOKIES=1
+
+# 本地免登录预览令牌：随机 32 字节 hex，仅本地有效
+DEV_LOGIN_TOKEN=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+# 本地执行器用的 Cloudflare API Token（可选；不要写进 Worker Secret）
+CF_API_TOKEN=
+CF_ACCOUNT_ID=

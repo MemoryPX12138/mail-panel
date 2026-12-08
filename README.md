@@ -180,7 +180,7 @@ npm run dev           # http://127.0.0.1:8787
 
 - 一个 Cloudflare 账号（免费版即可）；
 - 一个已经接入 Cloudflare 的域名（NS 指向 Cloudflare，状态 Active）；
-- 本机 Node.js **20+**。
+- 本机 Node.js **22.12+**（`wrangler 4` 的最低要求；推荐 24 LTS）。
 
 ### 1. 安装依赖
 
